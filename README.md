@@ -18,7 +18,8 @@ This repository publishes the **installers and release notes**. It contains no s
 
 | Version | Date | Highlights | Download |
 |---|---|---|---|
-| **[1.18.0](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.18.0)** (latest) | 2026-12-10 | Light and dark theme, new version check | [Installer](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.18.0) |
+| **[1.18.1](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.18.1)** (latest) | 2026-12-11 | Reopening the app no longer opens a shell in every panel | [Installer](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.18.1) |
+| [1.18.0](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.18.0) | 2026-12-10 | Light and dark theme, new version check | [Installer](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.18.0) |
 | [1.17.2](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.17.2) | 2026-12-10 | Releases move to GitHub | [Installer](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.17.2) |
 | [1.17.1](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.17.1) | 2026-11-26 | Failures that say why | [Installer](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.17.1) |
 | [1.17.0](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.17.0) | 2026-11-20 | Clear progress, background tasks, temporary files | [Installer](https://github.com/nd-tan/multi-terminal-releases/releases/tag/v1.17.0) |
