@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi Terminal</title>
+<meta name="claude:search" content="Landing page for Multi Terminal, a free Windows SSH workspace. It shows the app in large screenshots, lists its features, links to the release downloads, offers the user guide and product introduction as PDF and Word files, and has a donate section with a bank QR code. Dark product hero with a teal-blue accent, white sections below.">
+<meta name="description" content="Multi Terminal: one free Windows workspace for SSH terminals, server insights, live logs, Docker, tunnels and an SFTP file manager.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  product site, calm and exact, for people who run servers
+   IDEA   the app's own window: its dark workspace is the hero, its brand gradient the accent
+   PICTURE the real workspace screenshot, large, inside a window frame, then each tool beside its text
+   COLOUR ink-blue ground #0e1a24 for the hero and footer, white body, brand teal #12b892 to blue #1a8fd6, coral #ff6f59 for Production
+   TYPE   Inter Tight 700 headings + Inter text
+   LAYOUT nav, hero (title and buttons over a full-width window), feature rows alternating text and image, gallery, download, documents, donate, footer; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b131b);--ink:light-dark(#0f1b26,#e6edf3);--soft:light-dark(#4a5866,#9fb0bf);--line:light-dark(#dfe5ea,#22313e);--panel:light-dark(#f3f7f9,#111e29);--deep:#0e1a24;--teal:#12b892;--blue:#1a8fd6;--mint:#5ee6c0;--coral:#ff6f59;--link:light-dark(#0b6fb3,#6cc3ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.dark{background:var(--deep);color:#e8f0f5}
+.dark a{color:#9fe3ff}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);padding:10px max(5vw,16px);border-bottom:1px solid #1f2f3c}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 18px "Inter Tight",Inter,sans-serif}
+.brand img{width:30px;height:30px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+.links a{color:#c9d6df;text-decoration:none;font-size:15px;padding:8px 0}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn.main{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:#3a5163;color:#fff}
+.btn.ghost:hover{background:#17293a}
+.btn.plain{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.btn.plain:hover{border-color:var(--blue)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero h1{font-size:clamp(38px,5.2vw,64px);color:#fff}
+.hero h1 span{display:block;font-size:.5em;font-weight:600;color:#b9cad6;margin-top:12px;letter-spacing:-.01em}
+.hero .lead{font-size:18px;color:#c9d6df;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.meta{margin-top:14px;font-size:14px;color:#9fb0bf}
+.win{margin-top:clamp(28px,4vw,48px);border-radius:12px 12px 0 0;overflow:hidden;border:1px solid #2a3c4b;border-bottom:0;box-shadow:0 -20px 60px -30px #1a8fd6aa;background:#0d1219}
+.win .bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#16212c;font-size:13px;color:#9fb0bf}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#2c3c4a}
+.win .bar b{font-weight:500;margin-left:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.facts div{background:var(--bg);padding:20px max(2vw,16px)}
+.facts b{display:block;font:700 22px "Inter Tight",Inter,sans-serif}
+.facts span{color:var(--soft);font-size:15px}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.flip .txt{order:2}
+.feat h3{margin-bottom:12px}
+.feat p{color:var(--soft)}
+.feat ul{margin:14px 0 0;padding-left:20px}
+.feat li{margin:6px 0}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px -24px #0e1a2466}
+.prod{color:var(--coral);font-weight:600}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:16px}
+.intro p{color:var(--soft)}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gallery figure{flex:0 0 min(78%,620px);margin:0;scroll-snap-align:start}
+.gallery figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.gnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.gnav button:hover{border-color:var(--blue)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.dl .lead{color:#c9d6df;margin-top:14px}
+.rows{border-top:1px solid #2a3c4b}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2a3c4b;font-size:15px}
+.rows span:first-child{color:#9fb0bf}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.doc{border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--panel);display:flex;flex-direction:column;gap:12px}
+.doc p{color:var(--soft)}
+.doc .pages{font-size:14px;color:var(--soft)}
+.doc .cta{margin-top:auto}
+.give{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 56px;align-items:center}
+.give p{color:var(--soft);margin-top:12px;max-width:60ch}
+.qr{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);width:min(300px,100%)}
+.qr figcaption{color:#0f1b26;text-align:center;font-size:14px;margin-top:8px;font-weight:600}
+footer{font-size:14px;color:#9fb0bf}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:860px){.hero .top,.feat,.dl,.intro,.give{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.docs{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%}}
+@media(max-width:600px){.hero .cta .btn{flex:1 1 100%}.gallery figure{flex-basis:88%}.qr{margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Multi Terminal</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#download">Download</a>
+      <a href="#documents">Documents</a>
+      <a href="#donate">Donate</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band dark hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Multi Terminal<span>One desktop workspace for all your SSH servers</span></h1>
+      </div>
+      <div>
+        <p class="lead">SSH terminals, server insights, live logs, Docker, port tunnels and an SFTP file manager in one Windows app, organised by customer and environment, with Production clearly marked and protected by confirmations.</p>
+        <div class="cta">
+          <a class="btn main" data-latest href="https://github.com/nd-tan/multi-terminal-releases/releases/latest">Download for Windows</a>
+          <a class="btn ghost" href="#documents">Read the user guide</a>
+        </div>
+        <p class="meta">Version <span data-version>1.18.2</span> · Windows 10 and 11, 64-bit · free, MIT licence</p>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>Multi Terminal · Terminal workspace</b></div>
+      <img src="assets/screens/workspace.png" width="1440" height="900" alt="The Multi Terminal workspace: hosts grouped by customer in the sidebar, a terminal on a Production host in the middle and the Server insights panel on the right.">
+    </div>
+  </div>
+</header>
+
+<section class="facts" aria-label="At a glance">
+  <div><b>1 connection</b><span>per host, shared by every terminal and tool</span></div>
+  <div><b>4 hops</b><span>jump chains, each with its own host key and sign-in</span></div>
+  <div><b>6 tools</b><span>snippets, tunnels, Docker, files, deploy, jobs</span></div>
+  <div><b>0 secrets</b><span>in exports; credentials stay in Windows protected storage</span></div>
+</section>
+
+<main>
+<section class="band" id="features">
+  <div class="wrap">
+    <article class="feat">
+      <div class="txt">
+        <h3>Every server in its place</h3>
+        <p>Hosts are grouped by customer or project, with search, a live status dot and the number of terminals in use. Each host belongs to an environment, and <span class="prod">Production</span> is marked in the sidebar, the panel frames, tool windows and confirmations.</p>
+        <ul>
+          <li>Password, private key, SSH agent, keyboard-interactive and OpenSSH certificates</li>
+          <li>Import from <code>~/.ssh/config</code> with a preview; export lists without secrets</li>
+        </ul>
+      </div>
+      <div class="shot"><img loading="lazy" src="assets/screens/hosts.png" width="1440" height="900" alt="Hosts grouped by customer in the sidebar, with environment badges."></div>
+    </article>
+
+    <article class="feat flip">
+      <div class="txt">
+        <h3>Reach internal servers through a bastion</h3>
+        <p>Build a jump chain of up to four hops. The app opens each hop itself; every hop verifies its own host key and signs in with its own credentials, so nothing has to be installed or configured on the bastion.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="assets/screens/jump-chain.png" width="1440" height="900" alt="The jump chain editor of a host, reaching an internal server through a bastion."></div>
+    </article>
+
+    <article class="feat">
+      <div class="txt">
+        <h3>Terminals that fit the way you work</h3>
+        <p>One SSH connection per host; terminals are channels on it, so closing a terminal never disconnects the host. Use tabs, splits and grids, drag a tab onto another to merge them with Undo, and save layouts for recurring work.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="assets/screens/layouts.png" width="1440" height="900" alt="Terminals split side by side in a saved layout."></div>
+    </article>
+
+    <article class="feat flip">
+      <div class="txt">
+        <h3>Drops are recovered, failures are explained</h3>
+        <p>When the network drops, the host reconnects and its terminals and tools come back together. The connection log records each step, from name lookup and host key to sign-in, so a failure says why it happened instead of only that it did.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="assets/screens/reconnected.png" width="1440" height="900" alt="A banner saying the host has reconnected, with its terminals restored."></div>
+    </article>
+
+    <article class="feat">
+      <div class="txt">
+        <h3>A two-pane file manager</h3>
+        <p>Local files on the left, the server on the right, as in a classic SFTP client. Upload and download queues show progress and a clear reason when something fails; Production uploads ask before they run.</p>
+        <ul>
+          <li>Properties, permissions, symbolic links and archives</li>
+          <li>Open a remote file in a local editor and save it back</li>
+        </ul>
+      </div>
+      <div class="shot"><img loading="lazy" src="assets/screens/file-manager.png" width="1440" height="900" alt="The file manager with local files on the left and the server's files on the right."></div>
+    </article>
+
+    <article class="feat flip">
+      <div class="txt">
+        <h3>Live logs and developer tools</h3>
+        <p>Follow a log file, a systemd service, a container or a whole Compose project in real time, with a filter that highlights matches and keeps stack traces together. Developer tools add saved snippets, port tunnels, Docker and Compose, deploy steps and background jobs, each confirming before it changes a Production host.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="assets/screens/live-logs.png" width="1440" height="900" alt="Live logs following the services of a Compose project."></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="screens" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="intro">
+      <h2>See it at work</h2>
+      <p>All screenshots come from version 1.17.1 connected to demonstration servers on the local computer. Names, addresses and outputs are examples.</p>
+    </div>
+    <div class="gnav"><button type="button" id="prev" aria-label="Previous screenshot">←</button><button type="button" id="next" aria-label="Next screenshot">→</button></div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Screenshots">
+      <figure><div class="shot"><img loading="lazy" src="assets/screens/connection-log.png" width="1440" height="900" alt="Connection log"></div><figcaption>Connection log: every step of a connection, with filters.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="assets/screens/docker.png" width="1440" height="900" alt="Docker tools"></div><figcaption>Docker: containers, stats, logs, a container shell and Compose projects.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="assets/screens/snippets.png" width="1440" height="900" alt="Snippets"></div><figcaption>Snippets: saved commands, run on the chosen host after a confirmation on Production.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="assets/screens/layouts.png" width="1440" height="900" alt="Layouts"></div><figcaption>Layouts: save a set of terminals and open it again in one click.</figcaption></figure>
+      <figure><div class="shot"><img loading="lazy" src="assets/screens/file-manager.png" width="1440" height="900" alt="File manager"></div><figcaption>File manager: local and remote side by side.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="download">
+  <div class="wrap dl">
+    <div>
+      <h2>Download</h2>
+      <p class="lead">Each release has its notes, the SHA-256 of each installer, and two installers: a small one that downloads the WebView2 runtime if needed, and an offline one that includes it.</p>
+      <div class="cta">
+        <a class="btn main" data-latest href="https://github.com/nd-tan/multi-terminal-releases/releases/latest">Latest release on GitHub</a>
+        <a class="btn ghost" href="https://github.com/nd-tan/multi-terminal-releases/releases">All versions</a>
+      </div>
+    </div>
+    <div class="rows">
+      <div><span>Current version</span><span data-version>1.18.2</span></div>
+      <div><span>System</span><span>Windows 10 or 11, 64-bit</span></div>
+      <div><span>Runtime</span><span>Microsoft Edge WebView2</span></div>
+      <div><span>Price</span><span>Free</span></div>
+      <div><span>Licence</span><span>MIT</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="documents">
+  <div class="wrap">
+    <h2>Documents</h2>
+    <p style="color:var(--soft);margin-top:12px;max-width:70ch">Both documents describe version 1.17.1 and are illustrated with real screenshots of the application.</p>
+    <div class="docs">
+      <div class="doc">
+        <h3>User guide</h3>
+        <p>A complete, step-by-step manual. Every task is written as goal, preparation, steps and result: installation, connections and jump chains, terminals and layouts, troubleshooting, the file manager, live logs, developer tools, settings and security.</p>
+        <span class="pages">About 58 pages · English</span>
+        <div class="cta">
+          <a class="btn main" href="docs/Multi-Terminal-User-Guide.pdf">Download PDF</a>
+          <a class="btn plain" href="docs/Multi-Terminal-User-Guide.docx">Word (.docx)</a>
+        </div>
+      </div>
+      <div class="doc">
+        <h3>Product introduction</h3>
+        <p>A short overview for teams deciding whether Multi Terminal fits: the problems it solves, its main capabilities, how it handles security and privacy, who it is for, and a technical overview.</p>
+        <span class="pages">About 13 pages · English</span>
+        <div class="cta">
+          <a class="btn main" href="docs/Multi-Terminal-Product-Introduction.pdf">Download PDF</a>
+          <a class="btn plain" href="docs/Multi-Terminal-Product-Introduction.docx">Word (.docx)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="donate" style="background:var(--panel)">
+  <div class="wrap give">
+    <div>
+      <h2>Support the project</h2>
+      <p>Multi Terminal is free and will stay free. If it saves you time, you can support its development with a bank transfer by scanning the QR code with any Vietnamese banking app (VietQR, Napas 247).</p>
+      <p>Account holder: <strong>NGUYEN DUC TAN</strong></p>
+    </div>
+    <figure class="qr"><img src="assets/donate-qr.png" width="702" height="890" alt="VietQR code for a bank transfer to NGUYEN DUC TAN"><figcaption>Scan to donate</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="band dark" style="padding-block:28px">
+  <div class="wrap">
+    <span>Multi Terminal · free software under the MIT licence</span>
+    <span><a href="https://github.com/nd-tan/multi-terminal-releases/releases">Releases</a> · <a href="#documents">Documents</a> · <a href="#donate">Donate</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const g = document.getElementById('gallery');
+  const step = dir => {
+    const f = g.querySelector('figure');
+    if (f) g.scrollBy({ left: dir * (f.getBoundingClientRect().width + 16), behavior: 'smooth' });
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+}
+</script>
+</body>
+</html>
